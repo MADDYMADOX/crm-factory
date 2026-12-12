@@ -1,0 +1,16 @@
+# Observal agent definition (draft).
+# If your CLI version uses a different schema, run `observal agent init`
+# and copy the name, description, prompt and component list across.
+name: crm-factory
+version: 1.0.0
+description: One-shots a complete, polished, fully working React + TypeScript CRM with zero follow-up questions.
+model: default
+prompt_file: AGENTS.md
+components:
+  skills:
+    - crm-spec
+    - crm-ui-system
+    - crm-build-workflow
+    - crm-qa-gate
+  prompts:
+    - build-crm

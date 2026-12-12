@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --animate-fade-in: fade-in 200ms ease-out;
+  --animate-fade-out: fade-out 200ms ease-in forwards;
+  --animate-slide-in: slide-in 200ms ease-out;
+  --animate-slide-out: slide-out 200ms ease-in forwards;
+  --animate-slide-in-left: slide-in-left 200ms ease-out;
+  --animate-slide-out-left: slide-out-left 200ms ease-in forwards;
+  --animate-pop-in: pop-in 200ms ease-out;
+  --animate-pop-out: pop-out 200ms ease-in forwards;
+
+  @keyframes fade-in { from { opacity: 0; } }
+  @keyframes fade-out { to { opacity: 0; } }
+  @keyframes slide-in { from { transform: translateX(100%); } }
+  @keyframes slide-out { to { transform: translateX(100%); } }
+  @keyframes slide-in-left { from { transform: translateX(-100%); } }
+  @keyframes slide-out-left { to { transform: translateX(-100%); } }
+  @keyframes pop-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+  @keyframes pop-out { to { opacity: 0; transform: translateY(8px) scale(0.98); } }
+}
+
+/* Chart colours live in CSS variables so the theme switch repaints every chart. */
+:root {
+  color-scheme: light;
+  --scrollbar: #d4d4d8;
+  --chart-indigo: #4f46e5;
+  --chart-rose: #e11d48;
+  --chart-sky: #0ea5e9;
+  --chart-amber: #d97706;
+  --chart-emerald: #10b981;
+  --chart-grid: #e4e4e7;
+  --chart-text: #71717a;
+  --chart-strong: #3f3f46;
+  --chart-surface: #ffffff;
+  --chart-hover: rgb(24 24 27 / 0.05);
+}
+
+.dark {
+  color-scheme: dark;
+  --scrollbar: #3f3f46;
+  --chart-indigo: #6366f1;
+  --chart-rose: #f43f5e;
+  --chart-grid: #27272a;
+  --chart-text: #a1a1aa;
+  --chart-strong: #e4e4e7;
+  --chart-surface: #18181b;
+  --chart-hover: rgb(255 255 255 / 0.05);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-zinc-50 font-sans text-sm text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar) transparent;
+  }
+
+  button:not(:disabled),
+  select:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    @apply bg-indigo-500/25;
+  }
+}
+
+.recharts-surface:focus,
+.recharts-wrapper *:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

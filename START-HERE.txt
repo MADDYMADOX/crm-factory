@@ -1,0 +1,22 @@
+CRM FACTORY - START HERE
+========================
+
+FASTEST (works now, no Observal needed)
+1. Open PowerShell or Terminal in:  C:\Users\pranj\Videos\crm-factory\crm-run
+   (In File Explorer, open crm-run, click the address bar, type  powershell  and press Enter)
+2. Type:  claude
+3. Paste everything from ONE-SHOT-PROMPT.txt and press Enter. Don't interrupt it.
+4. When it finishes:  cd crm  then  npm run dev  and open the localhost link.
+   The agent rules are in CLAUDE.md and they point to the skills in crm-run\skills.
+   (Cursor/Codex read AGENTS.md in the same folder.)
+
+FOR THE SCORE (Observal / Flux registry + traces)
+1. Open PowerShell in:  C:\Users\pranj\Videos\crm-factory\crm-factory
+2. Run:  powershell -ExecutionPolicy Bypass -File .\publish-to-observal.ps1
+   You sign in when it asks; it submits the 4 skills + prompt for review.
+3. Approve them on flux.observal.io, create the agent (observal agent create),
+   pull it into crm-run-observal, and run the same one-shot prompt there.
+4. See the run:  observal ops traces --agent crm-factory --limit 5
+
+Tip: start a FASTEST run right away so you have a working CRM to demo
+while you do the Observal steps.
